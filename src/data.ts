@@ -1,18 +1,14 @@
 import { emptyHistory, type History } from "./history";
-import type { SortKey } from "./next";
 
 export type Settings = {
   candidateCount: number;
   excludeFolders: string[];
   inboxFolder: string;
-  sortKey: SortKey;
   showMoveNotice: boolean;
 };
 export type SavedData = { settings: Settings; history: History };
 
-export const DEFAULT_SETTINGS: Settings = { candidateCount: 8, excludeFolders: [], inboxFolder: "", sortKey: "name", showMoveNotice: true };
-
-const SORT_KEYS: SortKey[] = ["name", "created", "modified"];
+export const DEFAULT_SETTINGS: Settings = { candidateCount: 8, excludeFolders: [], inboxFolder: "", showMoveNotice: true };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -27,7 +23,6 @@ export function parseSaved(raw: unknown): SavedData {
     candidateCount: Math.min(20, Math.max(3, Math.round(count))),
     excludeFolders: Array.isArray(s.excludeFolders) ? s.excludeFolders.filter((x): x is string => typeof x === "string") : [],
     inboxFolder: typeof s.inboxFolder === "string" ? s.inboxFolder : DEFAULT_SETTINGS.inboxFolder,
-    sortKey: SORT_KEYS.find((k) => k === s.sortKey) ?? DEFAULT_SETTINGS.sortKey,
     showMoveNotice: typeof s.showMoveNotice === "boolean" ? s.showMoveNotice : DEFAULT_SETTINGS.showMoveNotice,
   };
 

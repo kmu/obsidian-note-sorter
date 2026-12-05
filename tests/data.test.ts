@@ -23,9 +23,9 @@ describe("parseSaved", () => {
     });
     expect(d.settings.excludeFolders).toEqual(["A", "B"]);
     expect(d.settings.inboxFolder).toBe("Inbox");
-    expect(d.settings.sortKey).toBe("modified");
     expect(d.history.entries).toEqual({ A: { count: 2, last: 5 } });
-    expect(parseSaved({ settings: { sortKey: "bogus" } }).settings.sortKey).toBe("name");
+    // the old order setting is gone: the file explorer's order is used instead
+    expect("sortKey" in d.settings).toBe(false);
   });
 });
 

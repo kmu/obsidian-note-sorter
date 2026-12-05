@@ -9,7 +9,7 @@ Works on desktop and mobile.
 - **Suggested folders.** The folders you move notes to most, and most recently, come first. Everything else is a few letters away.
 - **One tap or one key.** Tap a suggestion, or press its number (1–9). If some folder name starts with a digit (a year, say), typing digits searches instead, and the number shortcut becomes Cmd/Ctrl plus the number. Type to search any folder; press Enter to move.
 - **New folders on the fly.** Type a name that does not exist and choose "Create folder … and move".
-- **Next note opens.** After a move, the next note in the same folder opens, in the order you choose (name, created, modified).
+- **Next note opens.** After a move, the note next to it in the file explorer opens: the one below, or the one above when it was last. The file explorer's sort order is followed (name, modified or created time, either direction).
 - **Triage view.** List the notes of a folder, tick several (Shift-click selects a range), and tap a folder at the bottom to move them all.
 - **Undo.** Every move shows a notice with an Undo button. Links to moved notes are kept up to date.
 - **Safe with names.** A note whose name already exists in the destination stays where it is, and you are told.
@@ -32,7 +32,6 @@ No hotkeys are bound by default. In *Settings → Hotkeys*, bind **Move current 
 - *Number of suggestions* (3–20).
 - *Folders to leave out*: never suggested.
 - *Folder to sort*: the triage view's folder; empty means the folder of the open note.
-- *Order of notes*: decides which note opens next and the order in the triage view.
 - *Show a notice after moving*: turn it off if the notice gets in the way (on a phone, say); use the command *Undo the last move* instead.
 
 ## Install

@@ -57,11 +57,6 @@ const en = {
   "settings.inboxDesc": "Used by the triage view. Leave empty to use the folder of the open note.",
   "settings.moveNotice": "Show a notice after moving",
   "settings.moveNoticeDesc": "Turn off if it gets in the way, on a phone for example. Undo is then the command \"Undo the last move\". Skipped and failed moves are still reported.",
-  "settings.sort": "Order of notes",
-  "settings.sortDesc": "Decides which note opens next, and the order in the triage view.",
-  "sort.name": "Name",
-  "sort.created": "Created",
-  "sort.modified": "Modified",
 };
 
 const ja: Record<keyof typeof en, string> = {
@@ -121,11 +116,6 @@ const ja: Record<keyof typeof en, string> = {
   "settings.inboxDesc": "仕分けビューで使います。空にすると、開いているノートのフォルダを使います。",
   "settings.moveNotice": "移動後に通知を表示する",
   "settings.moveNoticeDesc": "スマホなどで邪魔なときはオフにします。取り消しは、コマンド「直前の移動を取り消す」で行います。移せなかったノートの通知は、オフでも表示します。",
-  "settings.sort": "ノートの並び順",
-  "settings.sortDesc": "次に開くノートと、仕分けビューの並び順を決めます。",
-  "sort.name": "名前",
-  "sort.created": "作成日",
-  "sort.modified": "更新日",
 };
 
 export type MessageKey = keyof typeof en;

@@ -1,6 +1,5 @@
 import { PluginSettingTab, Setting } from "obsidian";
 import type NoteSorterPlugin from "./main";
-import type { SortKey } from "./next";
 import { t } from "./t";
 
 export class NoteSorterSettingTab extends PluginSettingTab {
@@ -51,21 +50,6 @@ export class NoteSorterSettingTab extends PluginSettingTab {
           settings.showMoveNotice = v;
           this.plugin.requestSave();
         }),
-      );
-
-    new Setting(containerEl)
-      .setName(t("settings.sort"))
-      .setDesc(t("settings.sortDesc"))
-      .addDropdown((d) =>
-        d
-          .addOption("name", t("sort.name"))
-          .addOption("created", t("sort.created"))
-          .addOption("modified", t("sort.modified"))
-          .setValue(settings.sortKey)
-          .onChange((v) => {
-            settings.sortKey = v as SortKey;
-            this.plugin.requestSave();
-          }),
       );
   }
 }

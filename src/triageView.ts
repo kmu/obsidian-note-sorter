@@ -4,7 +4,7 @@ import { DeleteFolderModal, NewFolderModal } from "./folderTools";
 import { digitShortcutsArePlain } from "./folders";
 import { rankFolders } from "./history";
 import type NoteSorterPlugin from "./main";
-import { allFolderPaths, moveNotes } from "./moveFlow";
+import { allFolderPaths, explorerOrder, moveNotes } from "./moveFlow";
 import { sortSiblings } from "./next";
 import { t } from "./t";
 import { clampCursor, triageAction } from "./triageKeys";
@@ -141,7 +141,7 @@ export class TriageView extends ItemView {
     const notes = children.filter((c): c is TFile => c instanceof TFile && c.extension === "md");
     const sorted = sortSiblings(
       notes.map((n) => ({ path: n.path, name: n.basename, ctime: n.stat.ctime, mtime: n.stat.mtime })),
-      this.plugin.data.settings.sortKey,
+      explorerOrder(this.app),
     );
     const byPath = new Map(notes.map((n) => [n.path, n]));
     this.files = sorted.map((s) => byPath.get(s.path)!);
