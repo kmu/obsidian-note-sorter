@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSortOrder, pickNext, sortSiblings, type Sibling } from "../src/next";
+import { isSortOrder, orderFromState, pickNext, sortSiblings, type Sibling } from "../src/next";
 
 const s = (name: string, ctime = 0, mtime = 0): Sibling => ({ path: `Inbox/${name}.md`, name, ctime, mtime });
 
@@ -66,5 +66,15 @@ describe("isSortOrder", () => {
     expect(isSortOrder("byModifiedTime")).toBe(true);
     expect(isSortOrder("alphabeticalReverse")).toBe(true);
     for (const v of ["name", "modified", "", undefined, 3]) expect(isSortOrder(v), String(v)).toBe(false);
+  });
+});
+
+describe("orderFromState", () => {
+  it("reads the sort order from the file explorer's view state", () => {
+    expect(orderFromState({ sortOrder: "byModifiedTime", autoReveal: false })).toBe("byModifiedTime");
+  });
+
+  it("uses name order when the state has no usable order", () => {
+    for (const v of [undefined, null, {}, { sortOrder: "bogus" }, "byModifiedTime"]) expect(orderFromState(v), String(v)).toBe("alphabetical");
   });
 });

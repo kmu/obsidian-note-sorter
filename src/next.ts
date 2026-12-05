@@ -16,6 +16,15 @@ export function isSortOrder(value: unknown): value is SortOrder {
   return typeof value === "string" && (SORT_ORDERS as readonly string[]).includes(value);
 }
 
+/**
+ * The sort order kept in the file explorer's view state. The state carries it even while the
+ * explorer is not yet shown, when Obsidian has not created the view and `view.sortOrder` is unset.
+ */
+export function orderFromState(state: unknown): SortOrder {
+  const order = typeof state === "object" && state !== null ? (state as { sortOrder?: unknown }).sortOrder : undefined;
+  return isSortOrder(order) ? order : "alphabetical";
+}
+
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 const byName = (a: Sibling, b: Sibling) => collator.compare(a.name, b.name);
 

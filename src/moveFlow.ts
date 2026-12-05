@@ -1,6 +1,6 @@
 import { Notice, TFile, type App } from "obsidian";
 import { executeMoves, planMoves, undoMoves, type Move, type MoveHost, type MoveResult } from "./mover";
-import { isSortOrder, pickNext, type Sibling, type SortOrder } from "./next";
+import { orderFromState, pickNext, type Sibling, type SortOrder } from "./next";
 import type NoteSorterPlugin from "./main";
 import { t } from "./t";
 
@@ -97,9 +97,8 @@ export function siblingsOf(app: App, file: TFile): Sibling[] {
 
 /** The order the file explorer shows notes in; name order when it is not open. */
 export function explorerOrder(app: App): SortOrder {
-  // sortOrder is not in the public API; Folder Swipe reads it the same way
-  const view = app.workspace.getLeavesOfType("file-explorer")[0]?.view as { sortOrder?: unknown } | undefined;
-  return isSortOrder(view?.sortOrder) ? view.sortOrder : "alphabetical";
+  // the view state holds it even while Obsidian defers creating the explorer's view
+  return orderFromState(app.workspace.getLeavesOfType("file-explorer")[0]?.getViewState().state);
 }
 
 /** Move the open note to `dest`, then open the next note of its folder. */
